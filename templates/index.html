@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Route Optimization Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="panel controls-panel">
+        <div class="brand-block">
+          <p class="eyebrow">BTP 2</p>
+          <h1>Route Optimization</h1>
+          <p>Interactive fleet planning for delivery routes, capacity limits, and dynamic order updates.</p>
+        </div>
+
+        <form id="optimizer-form" class="control-grid">
+          <label>
+            Customers
+            <input id="customers" type="number" min="12" max="120" value="50">
+          </label>
+          <label>
+            Vehicles
+            <input id="vehicles" type="number" min="2" max="6" value="4">
+          </label>
+          <label>
+            Capacity
+            <input id="capacity" type="number" min="8" max="80" value="25">
+          </label>
+          <label>
+            Iterations
+            <input id="iterations" type="number" min="20" max="160" value="70">
+          </label>
+          <label>
+            Ants
+            <input id="ants" type="number" min="8" max="50" value="16">
+          </label>
+          <label>
+            Seed
+            <input id="seed" type="number" min="1" max="9999" value="42">
+          </label>
+
+          <button class="primary-action" type="submit">
+            <span>Optimize Routes</span>
+          </button>
+        </form>
+
+        <section class="dynamic-order">
+          <div>
+            <h2>New Order</h2>
+            <p>Add one incoming order and re-optimize its assigned cluster.</p>
+          </div>
+          <div class="mini-grid">
+            <label>X<input id="order-x" type="number" min="0" max="99" value="72"></label>
+            <label>Y<input id="order-y" type="number" min="0" max="99" value="35"></label>
+            <label>Demand<input id="order-demand" type="number" min="1" max="9" value="5"></label>
+            <label>Start<input id="order-start" type="number" min="0" max="160" value="30"></label>
+            <label>End<input id="order-end" type="number" min="1" max="220" value="145"></label>
+          </div>
+          <div class="button-row">
+            <button id="add-order" type="button">Add Order</button>
+            <button id="clear-order" type="button">Clear</button>
+          </div>
+          <p id="dynamic-status" class="status-text">No dynamic order added.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <section class="map-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Fleet Map</p>
+              <h2>Optimized Delivery Routes</h2>
+            </div>
+            <div id="loading" class="loading">Optimizing...</div>
+          </div>
+          <div class="map-wrap">
+            <svg id="route-map" viewBox="0 0 100 100" role="img" aria-label="Route optimization map"></svg>
+          </div>
+        </section>
+
+        <section class="details-grid">
+          <article class="panel">
+            <div class="section-heading compact">
+              <h2>Cluster Performance</h2>
+            </div>
+            <div id="cluster-list" class="cluster-list"></div>
+          </article>
+          <article class="panel">
+            <div class="section-heading compact">
+              <h2>ACO Convergence</h2>
+            </div>
+            <canvas id="convergence-chart" width="720" height="280"></canvas>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
